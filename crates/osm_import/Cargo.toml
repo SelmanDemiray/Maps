@@ -1,0 +1,22 @@
+[package]
+name = "osm_import"
+version = "0.1.0"
+edition = "2021"
+description = "OSM data import and processing for Kingston street data"
+
+[[bin]]
+name = "osm_import"
+path = "src/main.rs"
+
+[dependencies]
+core_data = { path = "../core_data" }
+osmpbfreader = { workspace = true }
+reqwest = { workspace = true }
+tokio = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+anyhow = { workspace = true }
+thiserror = { workspace = true }
+log = { workspace = true }
+env_logger = { workspace = true }
+clap = { version = "4.0", features = ["derive"] }

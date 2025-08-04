@@ -1,0 +1,31 @@
+[package]
+name = "ui_app"
+version = "0.1.0"
+edition = "2021"
+description = "GUI application for Kingston street visualization"
+
+[[bin]]
+name = "ui_app"
+path = "src/main.rs"
+
+[dependencies]
+core_data = { path = "../core_data" }
+iced = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+log = { workspace = true }
+env_logger = { workspace = true }
+tokio = { workspace = true }
+thiserror = { workspace = true }
+
+# Windows-specific dependencies
+[target.'cfg(windows)'.dependencies]
+winapi = { version = "0.3", features = ["winuser", "consoleapi"] }
+
+# Windows build configuration
+[target.'cfg(windows)'.build-dependencies]
+winres = "0.1"
+
+# Windows subsystem configuration - prevents console window
+[target.'cfg(windows)']
+rustflags = ["-C", "link-args=/SUBSYSTEM:WINDOWS"]

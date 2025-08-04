@@ -1,0 +1,42 @@
+[workspace]
+members = [
+    "crates/osm_import",
+    "crates/core_data", 
+    "crates/ui_app",
+    "crates/tests_integration"
+]
+
+resolver = "2"
+
+[workspace.dependencies]
+# Core utilities
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+anyhow = "1.0"
+thiserror = "1.0"
+log = "0.4"
+env_logger = "0.10"
+
+# OSM processing
+osmpbfreader = "0.16"
+reqwest = { version = "0.11", features = ["json", "stream"] }
+tokio = { version = "1.0", features = ["full"] }
+
+# Data storage
+rusqlite = { version = "0.30", features = ["bundled"] }
+parquet = "50.0"
+
+# GUI - with Windows compatibility
+iced = { version = "0.12", features = ["canvas", "tokio"] }
+
+# Testing
+criterion = "0.5"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+unused_imports = "warn"
+dead_code = "warn"
+
+[workspace.lints.clippy]
+all = "warn"
+pedantic = "warn"

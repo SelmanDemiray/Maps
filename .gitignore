@@ -1,0 +1,35 @@
+# Rust build artifacts
+/target/
+Cargo.lock
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Data files (too large for git)
+/data/*.osm.pbf
+/data/*.osc.gz
+/data/*.db
+/data/*.db-*
+/data/state.txt
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Temporary files
+/tmp/
+*.tmp
+*.bak
+
+# Benchmark results
+/target/criterion/
+
+# Coverage reports
+/target/coverage/

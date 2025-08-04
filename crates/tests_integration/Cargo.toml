@@ -1,0 +1,11 @@
+[package]
+name = "tests_integration"
+version = "0.1.0"
+edition = "2021"
+description = "Integration tests for Kingston street visualizer"
+
+[dependencies]
+core_data = { path = "../core_data" }
+osm_import = { path = "../osm_import" }
+tokio = { workspace = true }
+tempfile = "3.8"
